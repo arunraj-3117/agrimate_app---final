@@ -1,0 +1,21 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root { font-family: "Manrope Variable", "Noto Sans Tamil Variable", system-ui, sans-serif; }
+:root { color-scheme: light; }
+:root.dark { color-scheme: dark; }
+body { @apply bg-emerald-950 text-stone-800 dark:text-stone-100 antialiased overflow-x-hidden; }
+
+@utility glass { @apply rounded-2xl border border-white/60 bg-white/85 shadow-lg shadow-emerald-950/10 backdrop-blur-md dark:border-emerald-200/10 dark:bg-[#0f1f17]/85; }
+@utility field { @apply w-full min-h-11 rounded-xl border border-emerald-900/20 bg-white/90 px-3.5 py-2 text-base outline-none focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/30 dark:border-emerald-100/20 dark:bg-black/30; }
+
+.prose-agri h1, .prose-agri h2, .prose-agri h3 { @apply mt-3 mb-1 font-bold text-emerald-800 dark:text-emerald-300; }
+.prose-agri p { @apply my-1.5; }
+.prose-agri ul { @apply my-1.5 list-disc pl-5; }
+.prose-agri ol { @apply my-1.5 list-decimal pl-5; }
+.prose-agri blockquote { @apply my-2 border-l-4 border-emerald-500 pl-3 text-sm opacity-90; }
+.prose-agri table { @apply my-2 block max-w-full overflow-x-auto text-sm; }
+.prose-agri th, .prose-agri td { @apply border border-emerald-900/15 px-2 py-1 text-left dark:border-emerald-100/20; }
+
+select option { color: #1c1917; background: #fff; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
