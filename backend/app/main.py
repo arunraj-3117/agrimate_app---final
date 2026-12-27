@@ -19,21 +19,6 @@ app = FastAPI(title="AgriMate AI")
 app.add_middleware(CORSMiddleware, allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"],
                    allow_methods=["*"], allow_headers=["*"])
 
-
-def warm_up():
-    """Load the embedding model at start so the first question is not slow."""
-    try:
-        rag.embed(["warm up"])
-        print("[agrimate] search model ready")
-    except Exception as e:
-        print(f"[agrimate] search model not loaded yet: {e}")
-
-
-@app.on_event("startup")
-def start_warm_up():
-    threading.Thread(target=warm_up, daemon=True).start()
-
-
 @app.exception_handler(gemini.GeminiError)
 def gemini_error(_: Request, e: gemini.GeminiError):
     return JSONResponse({"detail": str(e)}, status_code=e.status)
